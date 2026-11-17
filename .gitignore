@@ -1,0 +1,8 @@
+CHANGELOG.md
+session-memory.md
+memory.md
+.DS_Store
+Thumbs.db
+node_modules/
+*.log
+tmp/
