@@ -79,6 +79,20 @@ metadata:
 
 `~/.lite-text-memory/global-memory/` 存跨项目用户级事实（语言偏好、通用习惯），治「同一偏好跨项目重复」。设计已收敛：项目层覆盖全局层、全局索引 ≤15 行红线、升级由重复驱动（第二个项目又用到才升级）、凭据与公司口径不进全局层。
 
+## 配套工具：与 Skill Manager / Skill Memory 配合使用
+
+如果你同时在多个 AI 工具里管理大量 skill（尤其是钉钉 / 飞书 / TAPD / GitHub / CNB 等 CLI 附带的大批 skill），推荐搭配姊妹仓 [**`DeepVite/skill-manager`**](https://github.com/DeepVite/skill-manager) 使用：
+
+- **它解决什么**：用「渐进式披露 + 多层路由 + 工具簇聚类」压扁初始上下文，并用 `~/.agents/skills/` 单一枢纽让多工具共享同一份源码（可直接用它来挂载安装本仓库）。
+- **记忆分工边界**：
+
+| 层 | 载体 | 记什么 | 是否进 Git | 负责仓库 |
+|---|---|---|---|---|
+| **Project Memory** | `<项目>/project-memory/` | 业务项目选型、历史结论、领域知识、用户偏好 | 随项目提交（可团队共享） | **本仓库 (`memory-manager`)** |
+| **Skill Memory** | `<skill>/memory.md` | 单个 skill 的本机路径、二级路由分类表、vendor 版本与机器踩坑 | `.gitignore` 忽略（仅留本机） | [**`DeepVite/skill-manager`**](https://github.com/DeepVite/skill-manager) |
+
+两层各司其职：项目知识沉淀进 `project-memory/`，skill 自身的本机环境与路由清单沉淀进 `<skill>/memory.md`，互不污染。
+
 ## License
 
 [Apache-2.0](LICENSE)
