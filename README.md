@@ -83,15 +83,15 @@ metadata:
 
 如果你同时在多个 AI 工具里管理大量 skill（尤其是钉钉 / 飞书 / TAPD / GitHub / CNB 等 CLI 附带的大批 skill），推荐搭配姊妹仓 [**`DeepVite/skill-manager`**](https://github.com/DeepVite/skill-manager) 使用：
 
-- **它解决什么**：用「渐进式披露 + 多层路由 + 工具簇聚类」压扁初始上下文，并用 `~/.agents/skills/` 单一枢纽让多工具共享同一份源码（可直接用它来挂载安装本仓库）。
+- **它解决什么**：用「渐进式披露 + 多层路由 + 工具簇聚类」压扁初始上下文，统一收口多 harness 官方 `skill-creator` 防抢触发，并用 `~/.agents/skills/` 单一枢纽让多工具共享同一份源码（可直接用它来挂载安装本仓库）。
 - **记忆分工边界**：
 
 | 层 | 载体 | 记什么 | 是否进 Git | 负责仓库 |
 |---|---|---|---|---|
-| **Project Memory** | `<项目>/project-memory/` | 业务项目选型、历史结论、领域知识、用户偏好 | 随项目提交（可团队共享） | **本仓库 (`memory-manager`)** |
-| **Skill Memory** | `<skill>/memory.md` | 单个 skill 的本机路径、二级路由分类表、vendor 版本与机器踩坑 | `.gitignore` 忽略（仅留本机） | [**`DeepVite/skill-manager`**](https://github.com/DeepVite/skill-manager) |
+| **Project Memory** | `<项目>/project-memory/` | 跨 skill 通用的项目架构选型、业务口径、历史结论、全局偏好 | 随项目提交（可团队共享） | **本仓库 (`memory-manager`)** |
+| **Skill Memory** | `<skill>/skill-memory.md` | 单个 skill 的本机路径、路由表、个人偏好、**skill × 项目执行经验**与 vendor 版本 | `.gitignore` 忽略（仅留本机） | [**`DeepVite/skill-manager`**](https://github.com/DeepVite/skill-manager) |
 
-两层各司其职：项目知识沉淀进 `project-memory/`，skill 自身的本机环境与路由清单沉淀进 `<skill>/memory.md`，互不污染。
+两层各司其职：跨 skill 的项目知识沉淀进 `project-memory/`，单个 skill 自己的本机环境、个人偏好与项目执行经验沉淀进 `<skill>/skill-memory.md`，互不污染。
 
 ## License
 
